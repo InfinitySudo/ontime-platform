@@ -1,5 +1,7 @@
 # OnTime — Field Operations Platform for Siding & Construction Crews
 
+![OnTime — an operations app for the field](docs/banner.png)
+
 > A multi-tenant SaaS that replaces Kojo + ClickUp + Excel for siding installation companies. Built for a Calgary-based contractor (TSA), now being productized. Live in production at [ontime.management](https://ontime.management).
 
 **Stack:** FastAPI · SQLite/Postgres · React 19 + Vite · Tailwind v4 · Leaflet · Telegram Bot API · PWA + Capacitor
@@ -27,6 +29,10 @@ OnTime closes that loop in one app:
 - **Estimating** — upload PDF blueprint → render → PNG; manual annotation (Phase 1).
 - **Worker transfer flow** — moving an installer between active projects requires transfer-request + daily-report on the from-building (replaced naive cascading auto-detach that caused data loss).
 - **Tier-based scoring** — foreman gamification (TIER_BASE 250/500/1000/2000) with loss-gate: a project that lost money awards 0 points.
+
+> **Foreman rankings** — weekly/monthly/yearly leaderboard with tier mix and Δ-hours. *(Names blurred — real production data.)*
+>
+> ![Foreman rankings leaderboard](docs/foreman-rankings.png)
 - **Roles** — admin, director, VP, PM, purchasing, foreman, installer, delivery, service. Permission matrix gates destructive ops to admin only. Management role expansion via `require_management` helper.
 - **Notifications** — in-app bell + Telegram nudges. Daily 18:00 cron pings anyone who didn't submit a report (admin + the foreman's own foremen). Silenced on company-wide day-off (no activity in 24h).
 - **Bilingual** EN/RU (most crews are Ukrainian/Russian-speaking).
